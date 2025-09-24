@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamMate - Your Study Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div id="login-page">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-logo">📚</div>
+                <h1 class="login-title">ExamMate</h1>
+                
+                <div class="demo-info">
+                    <h3>🚀 Demo Login Credentials</h3>
+                    <p>Click on any user below to auto-fill credentials:</p>
+                    <div class="demo-users">
+                        <div class="demo-user" onclick="fillDemoUser('student')">
+                            <strong>Student</strong><br>
+                            student@exammate.com
+                        </div>
+                        <div class="demo-user" onclick="fillDemoUser('teacher')">
+                            <strong>Teacher</strong><br>
+                            teacher@exammate.com
+                        </div>
+                        <div class="demo-user" onclick="fillDemoUser('admin')">
+                            <strong>Admin</strong><br>
+                            admin@exammate.com
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="error-message" id="error-message"></div>
+                <div class="success-message" id="success-message"></div>
+                
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="login-btn" id="login-btn">Sign In</button>
+                </form>
+                
+                
+                <form id="register-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm">Confirm Password</label>
+                        <input type="password" id="reg-confirm" name="confirm" required>
+                    </div>
+                    <button type="submit" class="login-btn" id="register-btn">Create Account</button>
+                </form>
+                
+                <p class="toggle-form" id="toggle-form" onclick="toggleForm()">
+                    Don't have an account? Sign up
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard">
+    
+        <div class="user-profile" id="user-profile">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <div>
+                <div style="font-weight: bold;" id="user-name">User Name</div>
+                <div style="font-size: 0.9rem; color: #666;" id="user-email">user@email.com</div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    <div class="container">
+        <header>
+            <div class="logo">📚 ExamMate</div>
+            <div class="tagline">Your Ultimate Study Companion</div>
+        </header>
+
+        <!-- Main Navigation -->
+        <div id="main-nav" class="main-nav">
+            <div class="nav-card" onclick="showSection('papers')">
+                <h3>📄 Question Papers</h3>
+                <p>Access previous year papers for all subjects</p>
+            </div>
+            <div class="nav-card" onclick="showSection('ai-chat')">
+                <h3>🤖 Ask AI</h3>
+                <p>Get instant answers to your questions</p>
+            </div>
+            <div class="nav-card" onclick="showSection('doubts')">
+                <h3>❓ Doubt Solving</h3>
+                <p>Clear your doubts with expert help</p>
+            </div>
+            <div class="nav-card" onclick="showSection('mentors')">
+                <h3>👨‍🏫 Mentor Connect</h3>
+                <p>Connect with experienced mentors</p>
+            </div>
+            <div class="nav-card" onclick="showSection('flashcards')">
+                <h3>🗂️ Flashcards</h3>
+                <p>Study with interactive flashcards</p>
+            </div>
+            <div class="nav-card" onclick="showSection('quizzes')">
+                <h3>🎯 Quizzes</h3>
+                <p>Test your knowledge with quizzes</p>
+            </div>
+        </div>
+
+        <!-- Question Papers Section -->
+        <div id="papers" class="section">
+            <button class="back-btn" onclick="showMainNav()">← Back to Home</button>
+            <h2>Previous Year Question Papers</h2>
+            <div class="subjects-grid">
+                <div class="subject-card" onclick="togglePapers('physics')">
+                    <h3>⚛️ Physics</h3>
+                    <p>Mechanics, Thermodynamics, Optics</p>
+                </div>
+                <div class="subject-card" onclick="togglePapers('maths')">
+                    <h3>🔢 Mathematics</h3>
+                    <p>Calculus, Algebra, Statistics</p>
+                </div>
+                <div class="subject-card" onclick="togglePapers('chemistry')">
+                    <h3>🧪 Chemistry</h3>
+                    <p>Organic, Inorganic, Physical</p>
+                </div>
+                <div class="subject-card" onclick="togglePapers('electronics')">
+                    <h3>🔌 Electronics</h3>
+                    <p>Digital, Analog, Circuits</p>
+                </div>
+                <div class="subject-card" onclick="togglePapers('mechanics')">
+                    <h3>⚙️ Mechanics</h3>
+                    <p>Statics, Dynamics, Materials</p>
+                </div>
+                <div class="subject-card" onclick="togglePapers('cs')">
+                    <h3>💻 Computer Science</h3>
+                    <p>Programming, Algorithms, Data Structures</p>
+                </div>
+            </div>
+            
+            <div id="physics-papers" class="papers-list">
+                <h3>Physics Question Papers</h3>
+                <div class="paper-item" onclick="downloadPaper('Physics 2023')">📄 Physics Final Exam 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Physics 2022')">📄 Physics Final Exam 2022</div>
+                <div class="paper-item" onclick="downloadPaper('Physics Mid 2023')">📄 Physics Mid-Term 2023</div>
+            </div>
+            
+            <div id="maths-papers" class="papers-list">
+                <h3>Mathematics Question Papers</h3>
+                <div class="paper-item" onclick="downloadPaper('Maths 2023')">📄 Mathematics Final Exam 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Maths 2022')">📄 Mathematics Final Exam 2022</div>
+                <div class="paper-item" onclick="downloadPaper('Calculus 2023')">📄 Calculus Special Paper 2023</div>
+            </div>
+            
+            <div id="chemistry-papers" class="papers-list">
+                <h3>Chemistry Question Papers</h3>
+                <div class="paper-item" onclick="downloadPaper('Chemistry 2023')">📄 Chemistry Final Exam 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Organic 2023')">📄 Organic Chemistry 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Physical 2023')">📄 Physical Chemistry 2023</div>
+            </div>
+            
+            <div id="electronics-papers" class="papers-list">
+                <h3>Electronics Question Papers</h3>
+                <div class="paper-item" onclick="downloadPaper('Electronics 2023')">📄 Electronics Final Exam 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Digital 2023')">📄 Digital Electronics 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Circuits 2023')">📄 Circuit Analysis 2023</div>
+            </div>
+            
+            <div id="mechanics-papers" class="papers-list">
+                <h3>Mechanics Question Papers</h3>
+                <div class="paper-item" onclick="downloadPaper('Mechanics 2023')">📄 Engineering Mechanics 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Statics 2023')">📄 Statics and Dynamics 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Materials 2023')">📄 Strength of Materials 2023</div>
+            </div>
+            
+            <div id="cs-papers" class="papers-list">
+                <h3>Computer Science Question Papers</h3>
+                <div class="paper-item" onclick="downloadPaper('DSA 2023')">📄 Data Structures & Algorithms 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Programming 2023')">📄 Programming Fundamentals 2023</div>
+                <div class="paper-item" onclick="downloadPaper('Database 2023')">📄 Database Management 2023</div>
+            </div>
+        </div>
+
+        
+        <div id="ai-chat" class="section">
+            <button class="back-btn" onclick="showMainNav()">← Back to Home</button>
+            <h2>Ask AI Assistant</h2>
+            <div class="ai-chat">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        Hello! I'm your AI study assistant. Ask me anything about your subjects, concepts, or problems you're facing!
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Ask me anything about your studies..." onkeypress="handleEnter(event)">
+                    <button class="send-btn" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="doubts" class="section">
+            <button class="back-btn" onclick="showMainNav()">← Back to Home</button>
+            <h2>Doubt Solving Center</h2>
+            <div class="ai-chat">
+                <div class="chat-messages" id="doubt-messages">
+                    <div class="message ai-message">
+                        Welcome to the Doubt Solving Center! Describe your doubt in detail and I'll help you understand the concept step by step.
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="doubt-input" placeholder="Describe your doubt here..." onkeypress="handleDoubtEnter(event)">
+                    <button class="send-btn" onclick="sendDoubt()">Submit Doubt</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="mentors" class="section">
+            <button class="back-btn" onclick="showMainNav()">← Back to Home</button>
+            <h2>Connect with Mentors</h2>
+            <div class="mentor-grid">
+                <div class="mentor-card">
+                    <div class="mentor-info">
+                        <div class="mentor-avatar">DR</div>
+                        <div>
+                            <h4>Dr. Rajesh Kumar</h4>
+                            <p>Physics & Mathematics Expert</p>
+                            <small>15+ years experience</small>
+                        </div>
+                    </div>
+                    <p>Specializes in Quantum Physics, Calculus, and Engineering Mathematics. Available for doubt clearing and concept building.</p>
+                    <button class="connect-btn" onclick="connectMentor('Dr. Rajesh Kumar')">Connect Now</button>
+                </div>
+                
+                <div class="mentor-card">
+                    <div class="mentor-info">
+                        <div class="mentor-avatar">SP</div>
+                        <div>
+                            <h4>Prof. Sneha Patel</h4>
+                            <p>Chemistry Specialist</p>
+                            <small>12+ years experience</small>
+                        </div>
+                    </div>
+                    <p>Expert in Organic Chemistry, Reaction Mechanisms, and Laboratory Techniques. Helps with both theory and practical applications.</p>
+                    <button class="connect-btn" onclick="connectMentor('Prof. Sneha Patel')">Connect Now</button>
+                </div>
+                
+                <div class="mentor-card">
+                    <div class="mentor-info">
+                        <div class="mentor-avatar">AS</div>
+                        <div>
+                            <h4>Arjun Singh</h4>
+                            <p>Computer Science & Electronics</p>
+                            <small>10+ years experience</small>
+                        </div>
+                    </div>
+                    <p>Software Engineer turned educator. Specializes in Programming, Data Structures, Digital Electronics, and Circuit Design.</p>
+                    <button class="connect-btn" onclick="connectMentor('Arjun Singh')">Connect Now</button>
+                </div>
+                
+                <div class="mentor-card">
+                    <div class="mentor-info">
+                        <div class="mentor-avatar">MG</div>
+                        <div>
+                            <h4>Meera Gupta</h4>
+                            <p>Engineering Mechanics</p>
+                            <small>8+ years experience</small>
+                        </div>
+                    </div>
+                    <p>Mechanical Engineering expert focusing on Statics, Dynamics, Strength of Materials, and Thermodynamics.</p>
+                    <button class="connect-btn" onclick="connectMentor('Meera Gupta')">Connect Now</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="flashcards" class="section">
+            <button class="back-btn" onclick="showMainNav()">← Back to Home</button>
+            <h2>Interactive Flashcards</h2>
+            <p style="margin-bottom: 20px;">Click on any flashcard to reveal the answer!</p>
+            
+            <div class="flashcard" onclick="flipCard(this)">
+                <div class="card-content">
+                    <h3>What is Newton's First Law of Motion?</h3>
+                    <div class="answer" style="display: none;">
+                        <h3>Newton's First Law</h3>
+                        <p>An object at rest stays at rest and an object in motion stays in motion with the same speed and in the same direction unless acted upon by an unbalanced force.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flashcard" onclick="flipCard(this)">
+                <div class="card-content">
+                    <h3>What is the derivative of sin(x)?</h3>
+                    <div class="answer" style="display: none;">
+                        <h3>Derivative of sin(x)</h3>
+                        <p>d/dx[sin(x)] = cos(x)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flashcard" onclick="flipCard(this)">
+                <div class="card-content">
+                    <h3>What is Ohm's Law?</h3>
+                    <div class="answer" style="display: none;">
+                        <h3>Ohm's Law</h3>
+                        <p>V = I × R<br>Where V is voltage, I is current, and R is resistance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    
+        <div id="quizzes" class="section">
+            <button class="back-btn" onclick="showMainNav()">← Back to Home</button>
+            <h2>Subject Quizzes</h2>
+            
+            <div class="quiz-container">
+                <div class="question">
+                    <strong>Question 1:</strong> What is the speed of light in vacuum?
+                </div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, false)">a) 3 × 10⁶ m/s</div>
+                    <div class="option" onclick="selectOption(this, true)">b) 3 × 10⁸ m/s</div>
+                    <div class="option" onclick="selectOption(this, false)">c) 3 × 10¹⁰ m/s</div>
+                    <div class="option" onclick="selectOption(this, false)">d) 3 × 10¹² m/s</div>
+                </div>
+                <button class="send-btn" onclick="nextQuestion()" style="margin-top: 15px;">Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
